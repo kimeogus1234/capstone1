@@ -1,0 +1,22 @@
+/* src/components/Footer.css */
+.site-footer {
+  padding: 2rem;
+  background-color: #1f1f1f; /* 헤더와 동일한 배경색 */
+  color: #a0a0a0; /* 약간 밝은 회색 글씨 */
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  margin-bottom: 1rem;
+}
+
+.footer-links a {
+  margin: 0 1rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}

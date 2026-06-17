@@ -1,0 +1,225 @@
+/* ViewerSettings.css */
+
+/* ... (기존 상단 스타일들 생략, 기존 코드 그대로 사용) ... */
+.settings-panel {
+  position: fixed; top: 60px; right: 20px; width: 320px;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 20;
+  font-size: 14px;
+  color: #e0e0e0;
+}
+
+.tabs { display: flex; border-bottom: 1px solid #444; }
+.tab {
+  flex: 1; padding: 12px;
+  background-color: #2a2a2a;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  font-weight: bold;
+  text-align: center;
+}
+.tab.active {
+  background-color: #3b3b3b;
+  border: 1px solid #444;
+  border-bottom: 1px solid #3b3b3b;
+  color: #ffffff;
+}
+
+.settings-content { padding: 15px; }
+
+.setting-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+/* 기본 메인 라벨 너비 80px */
+.setting-group label {
+  font-weight: normal;
+  color: #d0d0d0;
+  width: 80px; 
+  flex-shrink: 0;
+}
+
+/* --- 2. 버튼 및 컬러 피커 --- */
+.button-group, .color-picker { display: flex; gap: 5px; flex: 1; }
+.button-group button, .color-dot, .settings-btn {
+  width: 38px; height: 38px; padding: 0;
+  border: 1px solid #555; border-radius: 4px;
+  cursor: pointer; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+}
+.button-group button:focus, .color-dot:focus, .settings-btn:focus { outline: none; }
+
+.button-group button { background-color: #444; color: #d0d0d0; font-size: 13px; }
+.button-group.text-options button { width: auto; flex: 1; padding: 0 10px; font-size: 14px; font-family: 'Noto Sans KR', sans-serif; }
+.settings-btn { background-color: #444; color: #d0d0d0; font-size: 1.2em; }
+.button-group button.active, .settings-btn.active { background-color: #5c5c5c; border-color: #888; color: #ffffff; }
+.button-group.wide .settings-btn.settings-btn-large { font-size: 1.3em !important; }
+
+.color-dot.active { border: 2px solid #b0b0b0; }
+.color-dot.white { background-color: #ffffff; }
+.color-dot.lightgray { background-color: #f0f0f0; }
+.color-dot.sepia { background-color: #f5eecf; } 
+.color-dot.lightgreen { background-color: #d9e7d9; }
+.color-dot.black-text { background-color: #000000; }
+.color-dot.darkgray-text { background-color: #444444; }
+.color-dot.brown-text { background-color: #6a4d23; }
+.color-dot.darkgreen-text { background-color: #2e532f; }
+.settings-btn.custom-color { color: #ffffff !important; border-color: transparent; }
+
+.button-group .font-size-16 { font-size: 12px; }
+.button-group .font-size-18 { font-size: 14px; }
+.button-group .font-size-20 { font-size: 16px; }
+.button-group .font-size-22 { font-size: 18px; }
+
+.button-group .font-btn-kopub { font-family: 'KoPub Batang', serif; }
+.button-group .font-btn-noto { font-family: 'Noto Sans KR', sans-serif; }
+.button-group .font-btn-gowun { font-family: 'Gowun Dodum', serif; }
+.button-group .font-btn-yeonsung { font-family: 'Yeon Sung', cursive; }
+.button-group .font-btn-jua { font-family: 'Jua', sans-serif; }
+
+.button-group .font-weight-btn {
+  letter-spacing: -1px;
+  -webkit-text-stroke-color: currentColor;
+  font-weight: 400;
+}
+.fw-step-1 { -webkit-text-stroke-width: 0px; }
+.fw-step-2 { -webkit-text-stroke-width: 0.3px; }
+.fw-step-3 { -webkit-text-stroke-width: 0.6px; }
+.fw-step-4 { font-weight: 700; -webkit-text-stroke-width: 0.3px; }
+.fw-step-5 { font-weight: 700; -webkit-text-stroke-width: 0.6px; }
+
+/* --- 3. 고급 설정 (펼쳐지는 UI) --- */
+.advanced-controls-inline {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%; 
+  padding-left: 80px; 
+  margin-top: 0px;
+  margin-bottom: 12px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  animation: slide-down 0.3s ease-out;
+  box-sizing: border-box;
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); max-height: 0; }
+  to { opacity: 1; transform: translateY(0); max-height: 200px; }
+}
+
+.adv-controls.novelpia-style {
+  display: flex; 
+  align-items: center; 
+  gap: 0;
+  width: 100%; 
+}
+
+.adv-btn {
+  width: 42px; height: 42px;
+  font-size: 14px; font-weight: bold;
+  background-color: #444; 
+  border: 1px solid #555; 
+  color: #e0e0e0;
+  cursor: pointer; 
+  transition: background-color 0.2s; 
+  padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 0;
+  flex-shrink: 0; 
+}
+.adv-btn:hover { background-color: #555; }
+
+.adv-controls.novelpia-style .adv-btn:first-child { border-radius: 4px 0 0 4px; }
+.adv-controls.novelpia-style .adv-btn:last-child { border-radius: 0 4px 4px 0; }
+
+.adv-display.novelpia-display {
+  flex: 1;         
+  width: auto;     
+  min-width: 0;    
+  height: 42px;
+  background-color: #2a2a2a;
+  border-top: 1px solid #555; 
+  border-bottom: 1px solid #555;
+  border-left: none; 
+  border-right: none;
+  color: #fff;
+  font-size: 18px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'KoPub Batang', serif;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+.adv-display { flex: 1; }
+
+/* --- 4. TTS, 정주행 관련 스타일 --- */
+.advanced-controls-inline.tts-controls {
+  padding-left: 80px; margin-top: -5px; margin-bottom: 12px;
+  box-sizing: border-box; width: 100%; 
+}
+.tts-controls .button-group { width: 100%; gap: 5px; display: flex; }
+.tts-controls .button-group .tts-btn {
+  width: auto; flex: 1; padding: 0 5px; font-size: 13px; 
+  font-family: 'Noto Sans KR', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 3px; 
+  height: 38px; box-sizing: border-box; white-space: nowrap; 
+}
+.tts-controls .button-group .tts-btn:disabled { opacity: 0.7; cursor: default; background-color: #3a3a3a; color: #888; }
+
+.button-group.with-gear { display: flex; gap: 5px; }
+.button-group.with-gear button:nth-child(1),
+.button-group.with-gear button:nth-child(2) { flex: 1; width: auto; padding: 0 10px; }
+.button-group.with-gear button:nth-child(3) { flex-shrink: 0; width: 38px; }
+
+.settings-content .setting-group.special-setting {
+    margin-bottom: 20px; padding-bottom: 10px; 
+    border-bottom: 1px solid #444; 
+}
+.settings-content .setting-group.special-setting:last-child {
+    border-bottom: none; margin-bottom: 0; padding-bottom: 0;
+}
+
+/* --- 5. 다크 모드 오버라이드 --- */
+.dark-mode .settings-panel { background-color: #2a2a2a; color: #e0e0e0; border-color: #444; }
+.dark-mode .tabs { border-bottom-color: #444; }
+.dark-mode .tab { background-color: #2a2a2a; color: #aaa; border-bottom-color: #444; }
+.dark-mode .tab.active { background-color: #3b3b3b; color: #ffffff; border: 1px solid #444; border-bottom-color: #3b3b3b; }
+.dark-mode .setting-group label { color: #d0d0d0; }
+.dark-mode .button-group button, .dark-mode .settings-btn { background-color: #444; color: #d0d0d0; border-color: #555; }
+.dark-mode .button-group button.active, .dark-mode .settings-btn.active { background-color: #5c5c5c; border-color: #888; color: #ffffff; }
+.dark-mode .adv-btn { background-color: #444; border-color: #555; color: #e0e0e0; }
+.dark-mode .adv-display.novelpia-display { background-color: #2a2a2a; border-top-color: #555; border-bottom-color: #555; color: #fff; }
+
+/* --- 6. [수정됨] 헤드 트래킹 설정 디자인 (깔끔한 정렬) --- */
+.head-tracking-container {
+  flex-direction: column !important; 
+  gap: 8px;
+  padding-left: 0 !important; 
+  margin-top: 5px;
+}
+
+.ht-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 5px; /* 버튼 그룹과 동일한 간격 */
+  padding-left: 0; /* 들여쓰기 제거하여 메인 라벨과 정렬 */
+  margin-bottom: 8px;
+}
+
+.ht-label {
+  /* 메인 라벨(.setting-group label)과 동일한 스타일 */
+  width: 80px; 
+  font-size: 14px; /* 폰트 사이즈 통일 */
+  color: #d0d0d0;  /* 색상 통일 */
+  text-align: left; /* 왼쪽 정렬 */
+  flex-shrink: 0; 
+  font-weight: normal;
+}
+
+.ht-row .adv-controls {
+  flex: 1;
+}

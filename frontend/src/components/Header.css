@@ -1,0 +1,232 @@
+/* src/components/Header.css - 기존 디자인 99.9% 그대로 + 두 문제만 고침 */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.7rem 1.5rem;
+  background-color: #1f1f1f;
+  color: #ffffff;
+  position: relative;
+  z-index: 500;
+  overflow: visible;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: inherit;
+  margin-left: 1rem;
+}
+
+/* 기존 search-bar → desktop-search-bar 로 이름만 바꾸고 테두리 제거 */
+.desktop-search-bar { 
+  display: flex; 
+  align-items: center; 
+  background-color: #333; 
+  border-radius: 25px; 
+  padding: 0 0.5rem; 
+  flex-grow: 1; 
+  max-width: 400px;
+  border: none !important;        /* 보라색 테두리 강제 제거 */
+  outline: none !important;
+}
+
+.desktop-search-bar input { 
+  background: none; 
+  border: none; 
+  outline: none; 
+  color: #fff; 
+  padding: 0.5rem 0.8rem; 
+  flex-grow: 1; 
+  font-size: 0.95rem; 
+}
+
+.desktop-search-bar input::placeholder { color: #bbb; }
+.desktop-search-bar button { 
+  background: none; 
+  border: none; 
+  color: #bbb; 
+  cursor: pointer; 
+  padding: 0.5rem; 
+}
+
+.header-right { 
+  display: flex; 
+  align-items: center; 
+  gap: 1.5rem; 
+  margin-left: 2rem; 
+}
+
+.icon-btn, .user-icon-btn { 
+  background: none; 
+  border: none; 
+  color: #fff; 
+  font-size: 1.5rem; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 0; 
+  width: 36px; 
+  height: 36px; 
+  border-radius: 50%; 
+  transition: background-color 0.2s; 
+}
+
+.icon-btn:hover, .user-icon-btn:hover { 
+  background-color: rgba(255, 255, 255, 0.1); 
+}
+
+.user-info-container { 
+  position: relative; 
+  display: flex; 
+  align-items: center; 
+}
+
+.header-profile-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none; 
+  border: none; 
+  color: #fff;
+  font-size: 1.5rem; 
+  cursor: pointer; 
+  padding: 0;
+  width: 36px; 
+  height: 36px; 
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.user-icon-btn:hover { 
+  background-color: rgba(255, 255, 255, 0.1); 
+}
+
+.logo-icon {
+  height: 36px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+}
+
+.logo-text .logo-part1 { color: #E0E0E0; }
+.logo-text .logo-part2 {
+  background: linear-gradient(90deg, #63D4FF 0%, #2B80FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-left: 0.1em;
+  margin-left: -0.1em;
+}
+
+/* 핵심 수정: 모바일 검색창 헤더 바로 아래 딱 붙이기 */
+.mobile-search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #1f1f1f;
+  border-bottom: 1px solid #333;
+  padding: 0.8rem 1.5rem;
+  position: fixed;           /* absolute → fixed 로 변경 */
+  top: 88px;                 /* padding 1.7rem × 2 + 내용물 ≈ 88px */
+  left: 0;
+  right: 0;
+  z-index: 499;
+  
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.mobile-search-bar.open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-search-bar input {
+  flex-grow: 1;
+  background-color: #333;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 20px;
+}
+
+.mobile-search-bar input::placeholder { color: #bbb; }
+
+.mobile-search-bar button {
+  background: none;
+  border: none;
+  color: #bbb;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+/* 모바일 반응형 (기존 그대로) */
+@media (max-width: 891px) {
+  .site-header { 
+    padding: 0.4rem 1rem; 
+  }
+  .logo-link { 
+    margin-right: 1rem; 
+  }
+  .header-right { 
+    gap: 1rem; 
+    margin-left: 0; 
+  }
+  .logo-icon { height: 26px; }
+  .logo-text { font-size: 1.2rem; }
+  .logo-link { gap: 0.3rem; }
+  
+  /* 모바일일 때 헤더 높이 줄어들어서 top 조정 */
+  .mobile-search-bar {
+    top: 49px;
+  }
+}
+
+/* 진짜 최종: 브라우저 기본 + 전역 CSS 완전 압살 */
+.desktop-search-bar input,
+.mobile-search-bar input,
+.desktop-search-bar input:focus,
+.desktop-search-bar input:active,
+.desktop-search-bar input:focus-visible,
+.mobile-search-bar input:focus,
+.mobile-search-bar input:active,
+.mobile-search-bar input:focus-visible {
+  outline: none !important;
+  -webkit-outline: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  border: none !important;
+}
+
+/* 크롬/엣지에서 나오는 파란/보라 테두리 완전 차단 */
+.desktop-search-bar input:focus-visible,
+.mobile-search-bar input:focus-visible {
+  outline: none !important;
+}

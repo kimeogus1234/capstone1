@@ -1,0 +1,256 @@
+/* 파일 경로: ViewerContent.css (헤더, 푸터, 콘텐츠, 목차, 팝업) */
+
+/* --- 헤더 --- */
+.viewer-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  width: 100%;
+  height: 56px;
+  background-color: #1c1c1c; color: #e0e0e0;
+  z-index: 25;
+  box-sizing: border-box;
+  padding: 0; /* 전체 패딩 제거 */
+  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+.viewer-header.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+
+/* 내부 컨테이너 */
+.viewer-header .header-inner {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px; /* 좌우 여백 */
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  height: 100%;
+}
+
+/* 컬럼 정렬 */
+.viewer-header .header-inner .header-col-1 { justify-self: start; }
+/* --- 헤더 중앙 제목 자연스럽게 줄이기 --- */
+.viewer-header .header-inner .header-col-2 {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  flex-grow: 1;   /* 중앙 컬럼이 남은 공간 모두 차지 */
+  min-width: 0;   /* 중요! flex 안에서 축소 가능 */
+  overflow: hidden;
+  padding: 0 10px;
+}
+.viewer-header .header-inner .header-col-3 { justify-self: end; display: flex; align-items: center; gap: 15px; }
+
+.header-icon {
+    font-size: 1.5rem; cursor: pointer; display: flex; align-items: center;
+    padding: 15px; margin: -15px; box-sizing: content-box; 
+    transition: opacity 0.1s, transform 0.1s; 
+}
+.header-icon:hover { opacity: 0.8; }
+.header-icon:active { opacity: 0.6; transform: scale(0.95); }
+.header-title { font-size: 1rem; font-weight: bold; margin: 0; white-space: nowrap; }
+.header-icon.bookmarked { color: #339AF0; }
+
+/* 제목 래퍼 */
+.header-title-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%; /* 부모 크기에 맞춰 자동 조정 */
+}
+
+/* --- 자연스러운 반응형 --- */
+@media (max-width: 891px) {
+  .header-title-wrapper { max-width: 390px; }
+}
+@media (max-width: 660px) {
+  .header-title-wrapper { max-width: 230px; }
+}
+@media (max-width: 500px) {
+  .header-title-wrapper { max-width: 160px; }
+}
+/* 마퀴 애니메이션 */
+.header-title.marquee {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  10% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* --- 콘텐츠 영역 --- */
+.content-area {
+  width: 100%; max-width: 800px; 
+  /* ▼▼▼ 수정된 부분: 하단 패딩 증가 (80px -> 120px) ▼▼▼ */
+  padding: 80px 40px 120px 40px; 
+  /* ▲▲▲ 수정된 부분 끝 ▲▲▲ */
+  box-sizing: border-box; position: relative; z-index: 2;
+  margin: 0 auto; /* 화면 중앙 정렬 */
+}
+.viewer-container.view-mode-page .content-area { flex-grow: 1; overflow: hidden; }
+
+/* ▼▼▼ [수정된 부분: 벽돌체 개선 및 줄 바꿈 적용] ▼▼▼ */
+.content-line, 
+.scroll-content p { 
+  margin: 0; 
+  min-height: 1.0em; 
+  text-align: left !important; /* 왼쪽 정렬 적용 */
+  letter-spacing: 0.01em;       /* 미세 자간 조정 */
+}
+
+.scroll-content { 
+  width: 100%; 
+  /* ⚠️ 엔터(줄 바꿈 문자 \n)와 연속된 공백을 유지하고, 필요하면 줄 바꿈 */
+  white-space: pre-wrap; 
+}
+.scroll-content p { margin: 0; min-height: 1.0em; } /* 기존 속성 유지 */
+
+.page-content { width: 100%; height: 100%; }
+.measure-container { position: absolute; visibility: hidden; z-index: -1; top: 0; left: 0; box-sizing: border-box; }
+
+/* 일러스트 */
+.top-illustration { text-align: center; margin-bottom: 2em; padding-bottom: 1em; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+.viewer-container.dark-mode .top-illustration { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.top-illustration img, .content-area img { max-width: 100%; height: 450px; display: block; margin: 0 auto; }
+.content-area img { margin: 2em auto; }
+.illustration-hidden .top-illustration, .illustration-hidden .content-area img { display: none !important; }
+
+/* --- 푸터 --- */
+.viewer-footer {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  width: 100%;
+  height: 56px;
+  background-color: #1c1c1c; color: #e0e0e0;
+  z-index: 25;
+  box-sizing: border-box;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+.viewer-footer.hidden { transform: translateY(100%); opacity: 0; pointer-events: none; }
+
+.viewer-footer .footer-inner {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-btn {
+  background: none; border: none; color: inherit;
+  padding: 8px 12px; border-radius: 4px; cursor: pointer;
+  display: flex; align-items: center; gap: 5px; font-size: 1.0rem;
+  transition: background-color 0.2s; flex-grow: 0; flex-shrink: 0;
+}
+.footer-btn:hover { background-color: #333; }
+.footer-status-display { font-size: 0.9rem; color: #e0e0e0; min-width: 50px; text-align: center; user-select: none; display: flex; align-items: center; justify-content: center; }
+
+/* --- 페이징 화살표 --- */
+.page-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 15; font-size: 4rem; color: rgba(255, 255, 255, 0.2);
+  cursor: pointer; padding: 20px; user-select: none; transition: color 0.2s;
+}
+.dark-mode .page-arrow { color: rgba(255, 255, 255, 0.2); }
+.viewer-container:not(.dark-mode) .page-arrow { color: rgba(0, 0, 0, 0.15); }
+.page-arrow:hover { color: rgba(255, 255, 255, 0.4); }
+.viewer-container:not(.dark-mode) .page-arrow:hover { color: rgba(0, 0, 0, 0.3); }
+.page-arrow.left-arrow { left: 20px; }
+.page-arrow.right-arrow { right: 20px; }
+
+/* --- ▼▼▼ [스크롤 전용 화살표 - 신규 추가] ▼▼▼ --- */
+.scroll-arrow {
+  position: fixed; 
+  left: 20px; /* 왼쪽 고정 */
+  z-index: 15; 
+  font-size: 4rem; 
+  color: rgba(255, 255, 255, 0.2); 
+  cursor: pointer; 
+  padding: 20px; 
+  user-select: none; 
+  transition: color 0.2s;
+}
+
+/* ▼▼▼ [신규 추가: 스크롤 화살표 구분선] ▼▼▼ */
+.scroll-separator {
+  position: fixed;
+  left: 35px; /* 화살표들 사이에 중앙 정렬되도록 조정 */
+  top: calc(50% - 1px); /* 화면 중앙에 위치 */
+  width: 50px;
+  height: 2px; /* 얇은 가로선으로 만듭니다 */
+  background-color: rgba(255, 255, 255, 0.1); 
+  z-index: 14; /* 화살표보다 약간 아래에 위치 */
+  pointer-events: none; /* 클릭을 방지합니다 */
+}
+/* 다크모드/일반모드 색상 조정 */
+.viewer-container:not(.dark-mode) .scroll-separator {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .scroll-arrow { color: rgba(255, 255, 255, 0.2); }
+.viewer-container:not(.dark-mode) .scroll-arrow { color: rgba(0, 0, 0, 0.15); }
+.scroll-arrow:hover { color: rgba(255, 255, 255, 0.4); }
+.viewer-container:not(.dark-mode) .scroll-arrow:hover { color: rgba(0, 0, 0, 0.3); }
+
+/* 상단/하단 위치 지정 */
+.scroll-arrow.up-arrow { 
+  top: 150px; /* 헤더 및 툴바 경계(150px)를 피해 중앙으로 배치 */
+}
+.scroll-arrow.down-arrow { 
+  bottom: 150px; /* 푸터 및 툴바 경계(150px)를 피해 중앙으로 배치 */
+}
+/* --- ▲▲▲ [스크롤 전용 화살표] ▲▲▲ --- */
+
+
+/* --- 목차 패널 --- */
+.chapter-list-panel {
+  position: fixed; top: 60px; right: 20px; width: 320px;
+  background-color: #2a2a2a; border: 1px solid #444;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 20;
+  font-size: 14px; color: #e0e0e0; max-height: calc(100vh - 80px); 
+  display: flex; flex-direction: column;
+}
+.dark-mode .chapter-list-panel { background-color: #2a2a2a; border-color: #444; color: #e0e0e0; }
+.chapter-list-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-bottom: 1px solid #444; flex-shrink: 0; }
+.chapter-list-header h3 { margin: 0; font-size: 16px; color: #ffffff; }
+.panel-close-btn { background: none; border: none; color: #aaa; font-size: 1.5rem; cursor: pointer; padding: 0; display: flex; align-items: center; }
+.panel-close-btn:hover { color: #ffffff; }
+.chapter-list-content { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex-grow: 1; }
+.chapter-list-item {
+  padding: 12px 15px; border-bottom: 1px solid #3a3a3a; cursor: pointer;
+  font-size: 14px; color: #d0d0d0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color 0.2s;
+}
+.chapter-list-item:hover { background-color: #3b3b3b; }
+.chapter-list-item.active { background-color: #4a4a4a; color: #ffffff; font-weight: bold; }
+
+/* --- 댓글 팝업 --- */
+.comment-popup-backdrop {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); z-index: 999;
+}
+.comment-popup {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background-color: #ffffff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto; z-index: 1000; padding: 20px;
+}
+.close-popup-btn {
+  position: absolute; top: 12px; right: 12px; background: none;
+  border: none; font-size: 20px; cursor: pointer; color: #333; z-index: 1001;
+}
+.close-popup-btn:hover { color: #000; }
+
+/* --- 반응형 --- */
+@media (max-width: 891px) {
+  .viewer-header .header-inner,
+  .viewer-footer .footer-inner,
+  .content-area {
+    padding: 0 10px;
+    max-width: 100%;
+  }
+}

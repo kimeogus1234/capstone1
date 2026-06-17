@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>WebGazer 시선 추적 데모</title>
+  <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+  <style>
+    #gazeDot {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: red;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <h1>WebGazer 시선 추적 예제</h1>
+  <p>화면을 바라보면 빨간 점이 당신의 시선을 따라갑니다.</p>
+  <div id="gazeDot"></div>
+
+  <script>
+    window.onload = async function () {
+      // WebGazer 초기화
+      await webgazer.setRegression('ridge') // 회귀 알고리즘 선택
+                   .setGazeListener(function(data, elapsedTime) {
+                      if (data == null) return;
+
+                      const gazeDot = document.getElementById('gazeDot');
+                      gazeDot.style.left = data.x + 'px';
+                      gazeDot.style.top = data.y + 'px';
+                   })
+                   .begin();
+
+      // 웹캠 피드와 디버그 요소 숨기기
+      webgazer.showVideo(false)
+              .showFaceOverlay(false)
+              .showFaceFeedbackBox(false);
+    };
+  </script>
+</body>
+</html>

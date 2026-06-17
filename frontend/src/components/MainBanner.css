@@ -1,0 +1,157 @@
+/* src/components/MainBanner.css */
+
+/* 배너 전체 */
+.main-banner-carousel {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  background-color: #f4f4f4; /* 기본 배경 흰색 */
+  z-index: 1;
+}
+
+/* 슬라이드 배경 */
+.carousel-slide-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.5s ease-in-out;
+  filter: brightness(1); /* 어둡게 하지 않음 */
+  background-color: #f4f4f4; /* 이미지 없는 경우 흰색 */
+}
+
+/* 슬라이드 컨테이너 */
+.carousel-slide-container {
+  position: absolute;
+  inset: 0;
+}
+
+/* 실제 슬라이드 이미지 */
+.carousel-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* 슬라이드 위 컨텐츠 */
+.carousel-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #000000; /* 글자 검정색 */
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.carousel-content h2 {
+  font-size: 2.8rem;
+  margin-bottom: 0.8rem;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5); /* 흰 배경 대비 살짝 그림자 */
+}
+
+.carousel-content p {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* 버튼 */
+.banner-button {
+  padding: 0.8rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #6a11cb;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.banner-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 이전/다음 버튼 */
+.carousel-nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;      /* 배경 제거 */
+  color: #000;           /* 화살표 색상 */
+  border: none;
+  padding: 0;            /* 필요 없으면 0 */
+  cursor: pointer;
+  font-size: 2rem;       /* 크기 조정 가능 */
+  z-index: 20;
+  opacity: 0.8;          /* 살짝 투명 */
+  transition: opacity 0.2s;
+}
+
+.carousel-nav-button:hover {
+  opacity: 1;
+}
+
+.carousel-nav-button.prev {
+  left: 15px;
+}
+
+.carousel-nav-button.next {
+  right: 15px;
+}
+
+/* 인디케이터 */
+.carousel-indicators {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  z-index: 20;
+}
+
+.indicator-dot {
+  position: relative;       /* ::before를 기준으로 위치 */
+  width: 50px;              /* 시각적 길이 */
+  height: 4px;              /* 시각적 높이 */
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 0;         /* 각진 모서리 */
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* 클릭 영역 확장 */
+.indicator-dot::before {
+  content: "";
+  position: absolute;
+  top: -10px;               /* 위로 10px 확장 */
+  bottom: -10px;            /* 아래로 10px 확장 */
+  left: 0;
+  right: 0;
+  /* 배경 없음, 투명 영역 */
+}
+
+
+.indicator-dot.active {
+  background-color: #a97af1;
+}

@@ -1,0 +1,167 @@
+.chapter-list-container {
+  margin-top: 2rem;
+}
+
+.chapter-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chapter-item {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 0.75rem 0;
+  transition: background 0.2s;
+}
+
+.chapter-item:hover {
+  background-color: #f5f5f5;
+}
+
+.chapter-link {
+  text-decoration: none;
+  color: #333;
+  display: flex;
+  flex-direction: column; /* 제목 위, EP 아래 */
+  gap: 0.4rem;
+}
+
+.chapter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chapter-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.chapter-badge.free {
+  background-color: #28a745; /* 녹색: 무료 */
+}
+
+.chapter-badge.plus {
+  background-color: #ff6b6b; /* 빨강/분홍: PLUS */
+}
+
+.chapter-title {
+  flex-grow: 1;
+  margin: 0 0.5rem;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.chapter-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.chapter-ep {
+  color: #a97af1; /* 보라색 */
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.load-more-episodes {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.load-more-episodes:hover {
+  background-color: #0056b3;
+}
+
+.no-chapters {
+  color: #999;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.chapter-toggle {
+  display: flex;
+  justify-content: flex-end; /* 오른쪽 상단 */
+  margin-bottom: 0.5rem;
+}
+
+.chapter-toggle button {
+  all: unset; /* 버튼 기본 스타일 제거 */
+  cursor: pointer;
+  color: #a97af1; /* 글자 색 */
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.chapter-toggle button:hover {
+  color: #8c5de0; /* 호버 시 글자 색 변경 */
+}
+/* ChapterList.css 끝에 추가 */
+.chapter-action {
+  display: flex;
+  gap: 0.5rem;
+}
+.chapter-action-inline {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.btn-edit {
+  padding: 4px 8px;
+  background-color: #a97af1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: background 0.2s;
+}
+
+.btn-edit:hover {
+  background-color: #8c5de0;
+}
+
+.chapter-btn-delete {
+  padding: 4px 8px;
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: background 0.2s;
+}
+
+.chapter-btn-delete:hover {
+  background-color: #e05555;
+}
+
+/* 조회/추천 + 버튼 한 줄로 배치 */
+.chapter-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+.chapter-meta-bottom {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: #666;
+  display: flex;
+  gap: 12px;
+  padding-left: 4px;
+}

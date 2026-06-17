@@ -1,0 +1,88 @@
+/* 카드 전체 */
+.novel-card {
+  display: flex;
+  width: 100%;
+  max-width: 350px;
+  gap: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 18px;
+  align-items: flex-start; /* 또는 stretch */
+  border: none;
+  border-radius: 0;
+  transition: transform 0.1s ease-in-out;
+  height: auto; /* 고정 높이 제거 */
+}
+
+.novel-card:hover {
+  transform: scale(1.05);
+}
+
+/* 왼쪽 이미지 영역 */
+.novel-card-left {
+  flex: 0 0 auto;
+  width: 100px;            /* 원하시는 폭 */
+  aspect-ratio: 2 / 3;     /* 비율 고정 */
+  overflow: hidden;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.novel-card-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.novel-card-left .no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #555;
+  text-align: center;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+/* 오른쪽 내용 */
+.novel-card-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 12px;
+  overflow: hidden;
+}
+
+/* 제목: 한 줄, 넘치면 ... */
+.novel-card-right h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #000;
+  max-width: 100%;
+}
+
+/* 작가 이름: 회색 */
+.novel-author {
+  margin: 0 0 4px 0;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* 장르 + 태그: 파란색, 제목 아래 한 줄 */
+.novel-genre-tags {
+  margin: 0;
+  color: #0080ff;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

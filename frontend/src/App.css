@@ -1,0 +1,7 @@
+/* src/App.css */
+.App {
+  max-width: 1280px; /* 콘텐츠의 최대 너비 */
+  margin: 0 auto; /* 좌우 마진을 auto로 주어 중앙 정렬 */
+  background-color: #ffffff; /* 콘텐츠 영역 배경색 */
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}

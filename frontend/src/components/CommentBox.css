@@ -1,0 +1,301 @@
+/* ===============================
+   전체 페이지
+=============================== */
+.comments-page-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.comments-page-chapter-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* ===============================
+   댓글 입력 영역
+=============================== */
+.comment-input-area textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  resize: none;
+  font-size: 14px;
+}
+
+.comment-submit-box {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.comment-submit-btn {
+  background-color: #888;    /* 기본 배경 제거 */             /* 테두리 제거 */
+  color: #ffffff;
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.comment-submit-btn:hover {
+  background-color: #000;
+}
+
+/* ===============================
+   정렬 버튼
+=============================== */
+.comment-sort-options {
+  margin: 16px 0;
+  display: flex;
+  gap: 10px;
+
+  border-bottom: 2px solid #c0c0c0;  /* 🔥 아래 검은 줄 추가 */
+}
+
+
+.comment-sort-options button {
+  background: transparent;     /* 배경 제거 */
+  border: none;                /* 테두리 제거 */
+  color: #888;                 /* 기본 글자색: 연한 회색 */
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 0;              /* 위아래 최소 패딩 */
+}
+
+.comment-sort-options button:hover {
+  color: #555;                 /* hover 시 조금 더 진하게 */
+}
+
+.comment-sort-options .active {
+  color: #000;
+  font-weight: 600;
+
+  border-bottom: 3px solid #000; /* 🔥 클릭된 버튼 아래에만 검은줄 */
+  padding-bottom: 4px;           /* 줄과 글자 사이 간격 */
+}
+
+
+/* ===============================
+   댓글 리스트
+=============================== */
+.comments-list-content {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comment-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* ===============================
+   댓글 헤더 (프로필, 닉네임, 신고)
+=============================== */
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.comment-best-tag {
+  background: #a97af1;
+  color: #FFFFFF;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.comment-profile-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.comment-author {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ===============================
+   공통 액션 버튼 (수정/삭제/답글/추천/답글보기)
+=============================== */
+.comment-action-btn {
+  background: transparent;    /* 기본 배경 제거 */
+  border: none;               /* 테두리 제거 */
+  color: #555;                /* 기본 글자색 */
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.comment-action-btn:hover {
+  background-color: rgba(0,0,0,0.06); /* 매우 연한 회색 */
+  color: #000;                         /* 진하게 */
+}
+
+/* ===============================
+   신고 버튼 (hover 시 배경 없이 글자만 변경)
+=============================== */
+.comment-action-btn.report {
+  background: transparent !important;
+  color: #888;
+}
+
+.comment-action-btn.report:hover {
+  background: transparent !important;  /* hover 배경 NO */
+  color: #d94848;                      /* 강조된 경고색 */
+}
+
+
+/* ===============================
+   댓글 본문 + 수정/삭제
+=============================== */
+.comment-text-line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.comment-text {
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.comment-text-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ===============================
+   수정 박스
+=============================== */
+.comment-edit-box textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  resize: none;
+}
+
+.btn-row {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+}
+
+/* ===============================
+   메타 라인 (답글, 추천, 답글 보기)
+=============================== */
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===============================
+   답글 입력
+=============================== */
+.reply-input-box textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  resize: none;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.reply-input-box .btn-row {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+}
+
+/* ===============================
+   댓글 없음
+=============================== */
+.comment-item-none {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+.comment-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;     /* BEST와 내용 사이 간격 */
+}
+/* ===============================
+   더보기 버튼
+=============================== */
+.comment-more-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+
+  width: 100%;
+  padding: 10px 0;
+  margin: 20px auto 0;
+
+  background: #f5f5f5;
+  color: #555;
+
+  border: 1px solid #e2e2e2;
+  border-radius: 6px;
+
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.comment-more-btn:hover {
+  background: #e9e9e9;
+  border-color: #d5d5d5;
+  color: #000;
+}
+
+.comment-more-btn:active {
+  background: #dcdcdc;
+}
+
+.best-comments-more-btn {
+  margin-top: 10px;
+  margin-left: auto; /* 오른쪽 정렬 */
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  font-size: 14px;
+  color: #007bff;
+
+  transition: opacity 0.2s ease;
+}
+
+.best-comments-more-btn:hover {
+  opacity: 0.7;
+}

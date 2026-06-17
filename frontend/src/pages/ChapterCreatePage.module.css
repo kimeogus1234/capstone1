@@ -1,0 +1,279 @@
+.chapterCreatePage {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* ----------------------------
+   페이지 제목/부제목
+---------------------------- */
+.pageTitle {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.pageSubtitle {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+/* ----------------------------
+   폼 그리드/컬럼
+---------------------------- */
+.formGrid {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.formColumn {
+  flex: 1;
+  min-width: 280px;
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+}
+
+/* ----------------------------
+   제목, 내용, select 스타일
+---------------------------- */
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  border-color: #a97af1;
+  box-shadow: 0 0 5px rgba(169, 122, 241, 0.4);
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 150px;
+  line-height: 1.5;
+}
+
+/* select 화살표 꾸미기 */
+select {
+  appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2210%22%20height%3D%227%22%20viewBox%3D%220%200%2010%207%22%20xmlns%3D%22http://www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M0%200l5%207%205-7H0z%22%20fill%3D%23999%22/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 10px 7px;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+/* ----------------------------
+   이미지 드래그앤드롭
+---------------------------- */
+.imageDropZone {
+  width: 100%;
+  min-height: 250px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 1rem;
+  transition: border-color 0.2s;
+}
+
+.imageDropZone.dragOver {
+  border-color: #a97af1;
+}
+
+/* 이미지 미리보기 */
+.imagePreviewBox {
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 16 / 9;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.imagePreviewBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ----------------------------
+   파일 업로드 버튼/row
+---------------------------- */
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.fileInput {
+  flex: 1;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #f8f8f8;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.fileInput:hover {
+  background-color: #eee;
+  border-color: #a97af1;
+}
+
+.removeBtnInline {
+  padding: 0.4rem 0.8rem;
+  background-color: #ff6b6b;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ----------------------------
+   AI 버튼
+---------------------------- */
+.btnSecondary {
+  padding: 0.6rem 1.2rem;
+  background-color: #ccc;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.btnSecondary:hover {
+  background-color: #bbb;
+}
+
+/* ----------------------------
+   등록 / 취소 버튼
+---------------------------- */
+.btnPrimary {
+  padding: 0.8rem 1.5rem;
+  background-color: #a97af1;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btnPrimary:hover {
+  background-color: #8c5de0;
+}
+
+/* 취소 버튼 */
+.btnCancel {
+  padding: 0.8rem 1.5rem;
+  background-color: #ccc;
+  color: #333;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btnCancel:hover {
+  background-color: #bbb;
+}
+
+/* ----------------------------
+   폼 액션 영역
+---------------------------- */
+.formActions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* ----------------------------
+   메시지
+---------------------------- */
+.formMessage {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-radius: 5px;
+}
+
+.success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* 취소 버튼 */
+.btnCancel {
+  padding: 0.6rem 1.5rem;
+  background-color: #ccc;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* 수정 버튼 */
+.btnUpdate {
+  padding: 0.6rem 1.5rem;
+  background-color: #a97af1;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btnUpdate:hover {
+  background-color: #8c5de0;
+}
+
+/* 삭제 버튼 */
+.btnDelete {
+  padding: 0.6rem 1.5rem;
+  background-color: #ff6b6b;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btnDelete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

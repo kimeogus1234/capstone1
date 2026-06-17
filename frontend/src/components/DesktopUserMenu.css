@@ -1,0 +1,80 @@
+/* src/components/DesktopUserMenu.css */
+.desktop-user-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 320px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  margin-top: 10px;
+  z-index: 501;
+  color: #333;
+  display: flex; /* 내부 요소 정렬을 위해 추가 */
+  flex-direction: column; /* 내부 요소 세로 정렬 */
+  
+  /* 애니메이션 효과 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0.2s;
+}
+
+.desktop-user-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.popup-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem 0.5rem; }
+.close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #888; }
+.mode-toggle { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #888; }
+.switch { position: relative; display: inline-block; width: 34px; height: 20px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: #a97af1; }
+input:checked + .slider:before { transform: translateX(14px); }
+.popup-content { padding: 0.5rem 1.5rem 1.5rem; }
+.login-cta { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 1rem; background-color: #f8f9fa; border-radius: 12px; margin-bottom: 1.5rem; }
+.login-cta .cta-text h3 { font-size: 1rem; line-height: 1.6; margin: 0; font-weight: 500; color: #555; }
+.login-cta h3 a { color: #a97af1; font-weight: 700; text-decoration: none; }
+.login-cta h3 a:hover { text-decoration: underline; }
+.login-cta .cta-icon { font-size: 2.5rem; color: #a97af1; }
+.login-cta .welcome-message { font-weight: bold; font-size: 1.3rem; display: block; margin-bottom: 0.5rem; }
+.login-cta p { margin: 0; font-size: 0.9rem; color: #888; }
+.quick-links { display: flex; justify-content: space-around; font-size: 1rem; text-align: center; margin-bottom: 2.5rem; }
+.quick-link-item { text-decoration: none; color: #555; }
+.quick-link-item svg {
+  font-size: 2rem; /* 기존 2rem에서 작게 */
+  margin-bottom: 0.3rem;
+}
+
+.quick-link-item span { display: block; font-weight: 500; }
+.menu-section { margin-bottom: 2rem; }
+.menu-section h2 { font-size: 0.85rem; font-weight: 600; color: #aaa; margin-bottom: 1rem; }
+.menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.5rem; }
+.menu-list-item { text-decoration: none; color: #333; font-size: 1.05rem; font-weight: 500; }
+.menu-list-item:hover { color: #a97af1; }
+
+/* 로그아웃 버튼 스타일 (중복 제거 후 정리) */
+.logout-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  color: #dc3545; /* 빨간색 */
+}
+.logout-btn:hover {
+  color: #c82333;
+  text-decoration: underline;
+}
+
+/* 작품 관리하기 버튼 */
+.author-management { margin: 1rem 0; text-align: center; }
+.author-management-btn { display: inline-block; width: 100%; max-width: 280px; padding: 14px 0; background-color: #a97af1; color: #fff; font-weight: bold; border-radius: 12px; font-size: 1.1rem; text-decoration: none; transition: background-color 0.3s; text-align: center; }
+.author-management-btn:hover { background-color: #8c5fd1; }

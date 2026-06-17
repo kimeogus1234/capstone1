@@ -1,0 +1,48 @@
+/* src/components/MobileUserMenu.css */
+.popup-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
+  z-index: 9998; /* 👈 매우 높은 z-index 값으로 설정 */
+}
+.popup-overlay.open { opacity: 1; visibility: visible; }
+
+.mobile-user-menu {
+  position: fixed; top: 0;
+  right: -85%;
+  width: 85%;
+  max-width: 340px;
+  height: 100%;
+  background-color: #fff;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+  transition: right 0.3s ease-in-out;
+  z-index: 9999; /* 👈 오버레이보다 더 높은 값으로 설정 */
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.mobile-user-menu.open { right: 0; }
+
+.popup-header { display: flex; justify-content: flex-end; align-items: center; padding: 1rem 1.5rem; }
+.close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #888; }
+.popup-content { padding: 0 1.5rem 1.5rem; }
+.login-cta { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 1rem; background-color: #f8f9fa; border-radius: 12px; margin-top: 0.5rem; margin-bottom: 1.5rem; }
+.login-cta .cta-text h3 { font-size: 1rem; line-height: 1.6; margin: 0; font-weight: 500; color: #555; }
+.login-cta h3 a { color: #a97af1; font-weight: 700; text-decoration: none; }
+.login-cta h3 a:hover { text-decoration: underline; }
+.login-cta .cta-icon { font-size: 2.5rem; color: #a97af1; }
+.login-cta .welcome-message { font-weight: bold; font-size: 1.3rem; display: block; margin-bottom: 0.5rem; }
+.login-cta p { margin: 0; font-size: 0.9rem; color: #888; }
+
+.quick-links { display: flex; justify-content: space-around; text-align: center; margin-bottom: 2.5rem; }
+.quick-link-item { text-decoration: none; color: #555; }
+.quick-link-item svg { font-size: 2rem; margin-bottom: 0.5rem; }
+.quick-link-item span { display: block; font-weight: 500; }
+
+.menu-section { margin-bottom: 2rem; }
+.menu-section h2 { font-size: 0.85rem; font-weight: 600; color: #aaa; margin-bottom: 1rem; }
+.menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.5rem; }
+.menu-list-item { text-decoration: none; color: #333; font-size: 1.05rem; font-weight: 500; }
+.menu-list-item:hover { color: #a97af1; }
+
+.logout-btn { background: none; border: none; padding: 0; font-family: inherit; font-size: 1.05rem; font-weight: 500; color: #dc3545; cursor: pointer; text-align: left; }
+.logout-btn:hover { color: #c82333; text-decoration: underline; }
